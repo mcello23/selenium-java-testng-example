@@ -22,10 +22,11 @@ public class InventoryMethods {
 
     public void assertCartBadge(UiContext context, String count) {
         Assert.assertTrue(context.productsPage().hasCartBadge());
-        Assert.assertEquals(context.productsPage().cartBadge(), count);
+        Assert.assertEquals(context.productsPage().cartBadge(count), count);
     }
 
     public void assertCartBadgeCleared(UiContext context) {
+        context.productsPage().waitForCartBadgeToClear();
         Assert.assertFalse(context.productsPage().hasCartBadge());
     }
 }

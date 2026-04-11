@@ -5,10 +5,12 @@ public class CartPage extends BasePage {
     private final By title = By.cssSelector("span.title");
     private final By checkout = By.id("checkout");
     public CartPage(WebDriver driver){ super(driver); }
-    public int items(){ return driver.findElements(items).size(); }
+    public CartPage waitUntilLoaded(){ waitUntilUrlContains("cart.html"); text(title, "Your Cart"); return this; }
+    public int items(){ return count(items); }
+    public int items(int expected){ return countWhen(items, expected); }
     public String title(){ return text(title); }
     public boolean containsItem(String itemName){
         return !driver.findElements(By.xpath("//div[@class='inventory_item_name' and normalize-space()='" + itemName + "']")).isEmpty();
     }
-    public CheckoutPage checkout(){ click(checkout); return new CheckoutPage(driver); }
+    public CheckoutPage checkout(){ jsClick(checkout); return new CheckoutPage(driver).waitUntilInfoLoaded(); }
 }

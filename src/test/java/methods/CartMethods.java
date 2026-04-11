@@ -5,11 +5,11 @@ import org.testng.Assert;
 
 public class CartMethods {
     public void assertOnCartPage(UiContext context) {
-        Assert.assertEquals(context.cartPage().title(), "Your Cart");
+        Assert.assertEquals(context.cartPage().waitUntilLoaded().title(), "Your Cart");
     }
 
     public void assertCartItemCount(UiContext context, int count) {
-        Assert.assertEquals(context.cartPage().items(), count);
+        Assert.assertEquals(context.cartPage().items(count), count);
     }
 
     public void assertCartContains(UiContext context, String itemName) {

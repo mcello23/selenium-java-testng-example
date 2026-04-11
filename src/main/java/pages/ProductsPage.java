@@ -14,8 +14,16 @@ public class ProductsPage extends BasePage {
     public ProductsPage addBackpack(){ click(addBackpack); return this; }
     public ProductsPage addTwoItems(){ click(addBackpack); click(addOnesie); return this; }
     public String cartBadge(){ return text(cartBadge); }
+    public String cartBadge(String expected){ return text(cartBadge, expected); }
     public boolean hasCartBadge(){ return isPresent(cartBadge); }
-    public CartPage cart(){ click(cart); return new CartPage(driver); }
-    public ProductsPage resetAppState(){ click(menu); click(reset); return this; }
-    public LoginPage logout(){ click(menu); click(logout); return new LoginPage(driver); }
+    public void waitForCartBadgeToClear(){ waitUntilGone(cartBadge); }
+    public CartPage cart(){ jsClick(cart); return new CartPage(driver).waitUntilLoaded(); }
+    public ProductsPage resetAppState(){
+        jsClick(menu);
+        waitUntilVisible(reset);
+        jsClick(reset);
+        waitForCartBadgeToClear();
+        return this;
+    }
+    public LoginPage logout(){ jsClick(menu); jsClick(logout); return new LoginPage(driver); }
 }

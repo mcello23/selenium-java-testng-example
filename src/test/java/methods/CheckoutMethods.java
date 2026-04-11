@@ -5,7 +5,7 @@ import org.testng.Assert;
 
 public class CheckoutMethods {
     public void assertOnCheckoutInfoPage(UiContext context) {
-        Assert.assertEquals(context.checkoutPage().title(), "Checkout: Your Information");
+        Assert.assertEquals(context.checkoutPage().waitUntilInfoLoaded().title(), "Checkout: Your Information");
     }
 
     public void fillCheckoutInfo(UiContext context, String firstName, String lastName, String postalCode) {
@@ -13,11 +13,11 @@ public class CheckoutMethods {
     }
 
     public void assertOnCheckoutOverviewPage(UiContext context) {
-        Assert.assertEquals(context.checkoutPage().title(), "Checkout: Overview");
+        Assert.assertEquals(context.checkoutPage().waitUntilOverviewLoaded().title(), "Checkout: Overview");
     }
 
     public void assertCheckoutOverviewItemCount(UiContext context, int count) {
-        Assert.assertEquals(context.checkoutPage().items(), count);
+        Assert.assertEquals(context.checkoutPage().items(count), count);
     }
 
     public void assertCheckoutOverviewContains(UiContext context, String itemName) {
@@ -33,6 +33,7 @@ public class CheckoutMethods {
     }
 
     public void assertOrderConfirmation(UiContext context) {
+        context.checkoutPage().waitUntilCompleteLoaded();
         Assert.assertEquals(context.checkoutPage().complete(), "Thank you for your order!");
         Assert.assertTrue(context.checkoutPage().completeTextVisible());
         Assert.assertTrue(context.checkoutPage().backHomeVisible());
