@@ -33,7 +33,11 @@ jobs:
       - if: github.ref == 'refs/heads/main'
         run: |
           mkdir -p gh-pages
-          cp -r target/site/* gh-pages/
+          report_dir="target/site"
+          if [ ! -d "$report_dir" ]; then
+            report_dir="target/surefire-reports"
+          fi
+          cp -r "$report_dir"/. gh-pages/
       - if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:
