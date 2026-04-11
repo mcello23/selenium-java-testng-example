@@ -1,0 +1,27 @@
+package pages;
+import org.openqa.selenium.*;
+public class CheckoutPage extends BasePage {
+    private final By title = By.cssSelector("span.title");
+    private final By first = By.id("first-name");
+    private final By last = By.id("last-name");
+    private final By zip = By.id("postal-code");
+    private final By cont = By.id("continue");
+    private final By finish = By.id("finish");
+    private final By items = By.cssSelector(".cart_item");
+    private final By total = By.cssSelector("div.summary_total_label");
+    private final By complete = By.cssSelector("h2.complete-header");
+    private final By completeText = By.cssSelector("div.complete-text");
+    private final By backHome = By.id("back-to-products");
+    public CheckoutPage(WebDriver driver){ super(driver); }
+    public String title(){ return text(title); }
+    public CheckoutPage customer(String f,String l,String z){ type(first,f); type(last,l); type(zip,z); click(cont); return this; }
+    public int items(){ return driver.findElements(items).size(); }
+    public boolean containsItem(String itemName){
+        return !driver.findElements(By.xpath("//div[@class='inventory_item_name' and normalize-space()='" + itemName + "']")).isEmpty();
+    }
+    public String total(){ return text(total); }
+    public CheckoutPage finish(){ click(finish); return this; }
+    public String complete(){ return text(complete); }
+    public boolean completeTextVisible(){ return isPresent(completeText); }
+    public boolean backHomeVisible(){ return isPresent(backHome); }
+}
