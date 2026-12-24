@@ -11,6 +11,19 @@ End-to-end UI tests for [saucedemo.com](https://www.saucedemo.com) using TestNG 
 | **LoginMatrixTest** | 7 | All 5 accepted users can log in and add an item to the cart (DataProvider); locked-out user sees error; wrong password shows error |
 | **E2ECommerceTest** | 3 | Two-item checkout with order confirmation; cart badge count stays consistent; app-state reset clears the cart badge |
 
+## How it is built
+
+The tests never touch a selector. Each layer has one job:
+
+| Layer | Folder | Job |
+|-------|--------|-----|
+| **Pages** | `src/main/java/pages/` | The locators and basic actions of one screen |
+| **Methods** | `src/test/java/methods/` | What the user does and what we check, in the words of the shop |
+| **Context** | `src/test/java/contexts/` | `UiContext`, with the driver, the pages and the accounts |
+| **Tests** | `src/test/java/tests/` | TestNG tests that call methods. `BaseUiTest` opens and closes the browser |
+
+The [Playwright](https://github.com/mcello23/playwright-example), [Cypress](https://github.com/mcello23/cypress-typescript-example), [Cypress + Cucumber](https://github.com/mcello23/cypress-with-cucumber-example), [Selenium + JUnit 5](https://github.com/mcello23/selenium-java-example) and [Selenium + TestNG](https://github.com/mcello23/selenium-java-testng-example) starters share these layers, so you can compare the same test in each of them.
+
 ## Stack
 
 - Java 17
@@ -57,17 +70,26 @@ so a single test definition validates all five user accounts.
 
 ```
 selenium-java-testng/
-├── src/test/java/
+├── src/main/java/
 │   ├── pages/
-│   │   ├── BasePage.java
+│   │   ├── BasePage.java           # Shared waits and utilities
 │   │   ├── LoginPage.java
 │   │   ├── ProductsPage.java
 │   │   ├── CartPage.java
 │   │   └── CheckoutPage.java
+│   └── utils/
+│       ├── Config.java             # Base URL and password, from -D properties
+│       └── DriverFactory.java      # Chrome, headless by default
+├── src/test/java/
+│   ├── contexts/
+│   │   └── UiContext.java          # Driver, pages and accounts
+│   ├── methods/                    # Auth, Inventory, Cart, Checkout
 │   └── tests/
+│       ├── BaseUiTest.java         # Browser setup, teardown and final screenshot
 │       ├── LoginMatrixTest.java    # DataProvider matrix (5 users)
 │       └── E2ECommerceTest.java    # Checkout + cart + reset
 ├── testng.xml                      # Suite definition
+├── pom.xml
 └── .github/workflows/ci.yml
 ```
 
